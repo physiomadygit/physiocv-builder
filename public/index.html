@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysioCV Builder</title>
+<style>
+:root{--bg:#f6f8f8;--surface:#ffffff;--surface2:#eef3f2;--ink:#0d1b1e;--ink2:#4a5b5e;--muted:#7a8a8c;--line:#dde5e4;--brand:#0f766e;--brand2:#14b8a6;--brandInk:#ffffff;--warn:#b45309;--ok:#15803d;--shadow:0 10px 30px rgba(13,27,30,.08);--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1214;--surface:#121c1f;--surface2:#182528;--ink:#e8f0ef;--ink2:#b3c3c2;--muted:#86999a;--line:#25363a;--brand:#2dd4bf;--brand2:#5eead4;--brandInk:#04201d;--warn:#f59e0b;--ok:#4ade80;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b1214;--surface:#121c1f;--surface2:#182528;--ink:#e8f0ef;--ink2:#b3c3c2;--muted:#86999a;--line:#25363a;--brand:#2dd4bf;--brand2:#5eead4;--brandInk:#04201d;--warn:#f59e0b;--ok:#4ade80;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+</style>
+</head>
+<body>
+<header>
+<nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;max-width:1240px;margin:0 auto;flex-wrap:wrap">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px;letter-spacing:-.02em"><span style="display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brandInk);font-size:15px">PT</span>PhysioCV</a>
+<div class="navlinks" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+<a class="nl" href="#templates" style="color:var(--ink2);text-decoration:none;padding:8px 10px;font-size:14px">Templates</a>
+<a class="nl" href="#builder" style="color:var(--ink2);text-decoration:none;padding:8px 10px;font-size:14px">Builder</a>
+<a class="nl" href="#scope" style="color:var(--ink2);text-decoration:none;padding:8px 10px;font-size:14px">Scope guide</a>
+<button id="themeBtn" type="button" aria-label="Switch light or dark mode" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-size:14px">◐</button>
+<button data-auth="login" type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px">Log in</button>
+<button data-auth="signup" type="button" style="border:0;background:var(--brand);color:var(--brandInk);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:600">Sign up free</button>
+</div>
+</nav>
+<div id="top" style="max-width:1240px;margin:0 auto;padding:48px 16px 40px;display:grid;gap:28px">
+<div style="max-width:780px">
+<p style="display:inline-block;margin:0 0 16px;padding:6px 12px;border-radius:999px;background:var(--surface2);color:var(--brand);font-size:13px;font-weight:600">Free for every physiotherapist</p>
+<h1 style="margin:0 0 16px;font-size:clamp(32px,6vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:800">The CV builder made for physiotherapists.</h1>
+<p style="margin:0 0 26px;font-size:clamp(16px,2.2vw,19px);color:var(--ink2);max-width:640px">Pick a template, tick the skills that match your real scope of practice, and download a clean, ATS-friendly CV in minutes. No design skills needed.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="#builder" style="background:var(--brand);color:var(--brandInk);text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:700">Build my CV</a>
+<a href="#templates" style="background:var(--surface);color:var(--ink);text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:600;border:1px solid var(--line)">See 15 templates</a>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px"><b style="display:block;font-size:22px">15</b><span style="color:var(--ink2);font-size:14px">templates, 5 of them ATS-friendly</span></div>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px"><b style="display:block;font-size:22px">70+</b><span style="color:var(--ink2);font-size:14px">physio skills grouped by scope of practice</span></div>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px"><b style="display:block;font-size:22px">A4 PDF</b><span style="color:var(--ink2);font-size:14px">ready to send to hospitals, clinics and colleges</span></div>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px"><b style="display:block;font-size:22px">₹0</b><span style="color:var(--ink2);font-size:14px">free, and your CV saves on your own device</span></div>
+</div>
+</div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.sec{padding:48px 0}
+.sec h2.title{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin:0 0 8px;line-height:1.1}
+.sec p.lead{color:var(--ink2);margin:0 0 24px;max-width:680px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s;min-width:0}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.tcard[aria-pressed="true"]{outline:2px solid var(--brand);outline-offset:2px}
+.thumb{position:relative;width:100%;aspect-ratio:794/1000;overflow:hidden;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.thumb>div{position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none}
+.tmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 4px 2px}
+.tmeta b{font-size:14px;overflow-wrap:anywhere;min-width:0}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--brand);white-space:nowrap}
+</style>
+<section id="templates" class="sec"><div class="wrap">
+<h2 class="title">Choose your template</h2>
+<p class="lead">ATS-friendly layouts are plain single columns that hiring software reads cleanly. Use them for hospital and job-portal applications. Modern and specialty designs suit clinics, sports teams and colleges.</p>
+<div class="chips" id="tfilter">
+<button class="chip" type="button" data-f="all" aria-pressed="true">All 15</button>
+<button class="chip" type="button" data-f="ats" aria-pressed="false">ATS-friendly</button>
+<button class="chip" type="button" data-f="modern" aria-pressed="false">Modern</button>
+<button class="chip" type="button" data-f="specialty" aria-pressed="false">Specialty</button>
+</div>
+<div class="gallery" id="gallery"></div>
+</div></section>
+
+<style>
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media (max-width:1060px){.builder{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:12px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.step{flex:0 0 auto;border:0;background:transparent;color:var(--ink2);padding:8px 12px;border-radius:10px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap}
+.step[aria-selected="true"]{background:var(--surface2);color:var(--brand)}
+.pane{padding:18px;display:none}
+.pane.on{display:block}
+.pane h3{margin:0 0 4px;font-size:18px}
+.pane .hint{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.fld input,.fld textarea,.fld select{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--brand)}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--bg)}
+.itemhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.itemhead b{font-size:14px;overflow-wrap:anywhere;min-width:0}
+.ibtns{display:flex;gap:6px;flex:0 0 auto}
+.ib{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:8px;padding:5px 9px;cursor:pointer;font:inherit;font-size:12.5px}
+.add{border:1px dashed var(--brand);background:transparent;color:var(--brand);border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;font-weight:600;width:100%}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.btn.pri{background:var(--brand);color:var(--brandInk);border-color:var(--brand)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;padding:0 18px 18px}
+.sgroup{margin-bottom:18px}
+.sgroup h4{margin:0 0 4px;font-size:14px}
+.sgroup p{margin:0 0 8px;color:var(--muted);font-size:12.5px}
+.sk{display:flex;flex-wrap:wrap;gap:7px}
+.skb{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.skb[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brandInk)}
+.skb[aria-pressed="true"]::before{content:"✓ "}
+.pv{position:sticky;top:12px}
+@media (max-width:1060px){.pv{position:static}}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.pvbar select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;min-width:0;max-width:100%}
+.meter{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--surface2);color:var(--ink2)}
+.meter.ok{color:var(--ok)}.meter.warn{color:var(--warn)}
+.stage{padding:14px;background:var(--surface2);border-radius:0 0 18px 18px;overflow:hidden}
+.scaler{transform-origin:top left}
+.sheetwrap{box-shadow:0 8px 28px rgba(0,0,0,.18);background:#fff;width:794px}
+.status{font-size:12.5px;color:var(--muted);padding:0 12px 12px}
+.colors{display:flex;gap:6px;align-items:center}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--surface);outline:1px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:2px solid var(--ink)}
+</style>
+<section id="builder" class="sec"><div class="wrap">
+<h2 class="title">Build your CV</h2>
+<p class="lead">Fill in each step. The preview updates as you type, and your work saves on this device automatically.</p>
+<div class="builder">
+<div class="panel">
+<div class="steps" role="tablist" id="steps"></div>
+<div id="panes"></div>
+<div class="navbtns"><button class="btn" type="button" id="prevStep">Back</button><button class="btn pri" type="button" id="nextStep">Next</button></div>
+</div>
+<div class="panel pv">
+<div class="pvbar">
+<select id="tplSelect" aria-label="Template"></select>
+<div class="colors" id="colors" aria-label="Accent colour"></div>
+<span class="meter" id="meter">1 page</span>
+<span style="flex:1"></span>
+<button class="btn pri" type="button" id="pdfBtn">Download PDF</button>
+<button class="btn" type="button" id="docBtn">Word</button>
+</div>
+<div class="status" id="status" style="padding-top:10px">Saved on this device.</div>
+<div class="stage" id="stage"><div class="scaler" id="scaler"><div class="sheetwrap" id="sheet"></div></div></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.scard h3{margin:0 0 8px;font-size:16px}
+.scard ul{margin:0;padding-left:18px;color:var(--ink2);font-size:14px}
+.note{background:var(--surface2);border-radius:16px;padding:18px;margin-top:16px;color:var(--ink2);font-size:14px}
+.note a{color:var(--brand)}
+</style>
+<section id="scope" class="sec"><div class="wrap">
+<h2 class="title">Physiotherapy scope of practice</h2>
+<p class="lead">The skills picker follows how World Physiotherapy describes the profession: health promotion, prevention, treatment and rehabilitation, plus education, research and leadership, across many settings.</p>
+<div class="sgrid" id="scopeGrid"></div>
+<div class="note"><b>What stays out.</b> Physiotherapists in India don't prescribe medicines or give allopathic treatment. The national allied health commission (NCAHP) restated this in a public notice reported in February 2026, so the builder never offers these as skills.<br><br><b>About the "Dr." prefix.</b> Reports say physiotherapists may use "Dr." with "(PT)" after their name. It's an optional switch in the builder, so check your council's current guidance before you turn it on.<br><br>Source for the skill groups: <a href="https://world.physio/sites/default/files/2024-01/PS-2023-Description.pdf" target="_blank" rel="noopener">World Physiotherapy, Policy statement: Description of physiotherapy (2023)</a>.</div>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:13.5px}
+.foot details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;color:var(--ink2)}
+.foot summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(5,12,14,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal.on{display:flex}
+.mbox{background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;width:100%;max-width:420px;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+.mtabs{display:flex;gap:6px;background:var(--surface2);padding:4px;border-radius:12px;margin-bottom:18px}
+.mtabs button{flex:1;border:0;background:transparent;color:var(--ink2);padding:9px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}
+.mtabs button[aria-selected="true"]{background:var(--surface);color:var(--ink)}
+.mbox .fld{margin-bottom:12px}
+.msg{background:var(--surface2);border-radius:12px;padding:12px;font-size:14px;color:var(--ink2);margin-top:12px;display:none}
+#printRoot{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff!important}
+ body>*:not(#printRoot){display:none!important}
+ #printRoot{display:block!important}
+ #printRoot .cv{box-shadow:none}
+}
+</style>
+<footer class="foot"><div class="wrap">
+<details id="privacy"><summary>Privacy policy (draft)</summary>
+<p><b>Draft, for review before launch.</b> PhysioCV is a free tool for physiotherapists.</p>
+<p><b>Without an account.</b> Your CV is saved only in your own browser. Nothing is sent to us.</p>
+<p><b>With an account.</b> We store your name, email, a one-way scrambled (hashed) form of your password, the date you gave consent, and the CV you save. It's kept on servers run by our hosting provider, Render.</p>
+<p><b>Why.</b> Only to run your account and keep your CV so you can edit it on any device. We don't sell your data or show your CV to anyone. You share it yourself.</p>
+<p><b>Your choices.</b> In "My account" you can download everything we hold about you or delete your account, which removes your saved CV too. Under India's Digital Personal Data Protection Act, 2023, you can also ask us what we hold and withdraw consent at any time.</p>
+<p><b>Contact.</b> [Add the site's contact email before launch.]</p>
+</details>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>PhysioCV · Free CV builder for physiotherapists</span><span>Your CV stays on your device until you choose to save it to an account.</span></div>
+</div></footer>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<div class="mbox">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 id="authTitle" style="margin:0;font-size:20px">Welcome to PhysioCV</h3><button type="button" class="ib" id="authClose" aria-label="Close">✕</button></div>
+<div class="mtabs" role="tablist"><button type="button" role="tab" data-mt="signup" aria-selected="true">Sign up</button><button type="button" role="tab" data-mt="login" aria-selected="false">Log in</button></div>
+<form id="authForm" autocomplete="off">
+<div class="fld" data-only="signup"><label for="aName">Full name</label><input id="aName" type="text"></div>
+<div class="fld"><label for="aEmail">Email</label><input id="aEmail" type="email" required></div>
+<div class="fld"><label for="aPass">Password</label><input id="aPass" type="password" minlength="8" required></div>
+<label class="toggle" data-only="signup" style="margin:4px 0 14px;align-items:flex-start"><input type="checkbox" id="aConsent"> <span>I agree to the <a href="#privacy" id="privLink" style="color:var(--brand)">privacy policy</a> and to PhysioCV storing my CV details.</span></label>
+<button class="btn pri" type="submit" style="width:100%" id="authSubmit">Create free account</button>
+</form>
+<div id="acctView" style="display:none"><p id="acctWho" style="margin:0 0 14px;color:var(--ink2);overflow-wrap:anywhere"></p><div style="display:flex;flex-direction:column;gap:8px"><button type="button" class="btn" id="acctExport">Download my data</button><button type="button" class="btn" id="acctLogout">Log out</button><button type="button" class="btn" id="acctDelete" style="color:var(--warn)">Delete my account</button></div></div>
+<div class="msg" id="authMsg"></div>
+</div>
+</div>
+
+<div id="printRoot"></div>
+
+<style id="cvcss">
+.cv{width:794px;min-height:1123px;background:#fff;color:#1b2326;font-family:var(--cvfont);font-size:12.6px;line-height:1.45;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cv *{box-sizing:border-box;overflow-wrap:anywhere;word-break:normal;hyphens:auto;min-width:0}
+.cv a{color:inherit;text-decoration:none}
+.cv .pad{padding:44px 48px}
+.cv .name{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0}
+.cv .headline{font-size:14px;color:var(--acc);font-weight:600;margin:4px 0 0}
+.cv .contact{margin:10px 0 0;color:#4a5558;font-size:12px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.cv .s{margin-top:18px;break-inside:avoid-page}
+.cv .h{font-size:12.5px;font-weight:800;margin:0 0 8px;color:#111;text-transform:uppercase;letter-spacing:.08em}
+.cv.hs-rule .h{border-bottom:1.5px solid var(--acc);padding-bottom:4px}
+.cv.hs-caps .h{color:var(--acc);letter-spacing:.16em}
+.cv.hs-bar .h{border-left:4px solid var(--acc);padding-left:8px}
+.cv.hs-plain .h{text-transform:none;letter-spacing:0;font-size:14.5px}
+.cv.hs-under .h::after{content:"";display:block;width:36px;height:3px;background:var(--acc);margin-top:5px;border-radius:2px}
+.cv .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.cv .row .l{flex:1 1 260px}
+.cv .row .r{flex:0 1 auto;color:#5b6669;font-size:11.8px;white-space:normal;text-align:right}
+.cv .it{margin-bottom:10px;break-inside:avoid}
+.cv .it b{font-weight:700}
+.cv .sub{color:#4a5558}
+.cv ul{margin:4px 0 0;padding-left:17px}
+.cv li{margin:2px 0}
+.cv p{margin:0}
+.cv .grp{margin-bottom:6px}
+.cv .grp b{display:block;font-size:11.8px;color:#333}
+.cv .inline{color:#2b3437}
+.cv .tagl{display:flex;flex-wrap:wrap;gap:5px}
+.cv .tagl span{background:var(--accSoft);color:#1b2326;border-radius:5px;padding:2px 7px;font-size:11.2px}
+.cv.dense{font-size:11.6px;line-height:1.38}
+.cv.dense .pad{padding:34px 40px}
+.cv.dense .s{margin-top:12px}
+.cv.dense .name{font-size:24px}
+.cv.airy .s{margin-top:24px}
+.cv.center .hdr{text-align:center}
+.cv.center .contact{justify-content:center}
+.cv .twocol{display:grid;min-height:1123px}
+.cv.sl .twocol{grid-template-columns:262px minmax(0,1fr)}
+.cv.sr .twocol{grid-template-columns:minmax(0,1fr) 250px}
+.cv .side{background:var(--accSoft2);padding:40px 24px;font-size:11.8px}
+.cv.sidedark .side{background:var(--acc);color:#fff}
+.cv.sidedark .side .h{color:#fff;border-color:rgba(255,255,255,.6)}
+.cv.sidedark .side .sub,.cv.sidedark .side .r,.cv.sidedark .side .grp b,.cv.sidedark .side .inline{color:rgba(255,255,255,.88)}
+.cv.sidedark .side .tagl span{background:rgba(255,255,255,.16);color:#fff}
+.cv.sidedark .side .h::after{background:#fff}
+.cv .main{padding:40px 36px}
+.cv .side .s:first-child,.cv .main .s:first-child{margin-top:0}
+.cv .side .row{display:block}.cv .side .row .r{text-align:left;display:block}
+.cv .photo{width:118px;height:118px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px;border:4px solid #fff}
+.cv .photo.sq{border-radius:14px;margin:0 0 16px}
+.cv .band{background:var(--band);color:#fff;padding:36px 48px 30px}
+.cv .band .headline{color:var(--bandAcc)}
+.cv .band .contact{color:rgba(255,255,255,.85)}
+.cv .split{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:30px}
+.cv .split .rail{border-left:1px solid #e3e8e9;padding-left:22px}
+.cv .split .rail .row{display:block}.cv .split .rail .row .r{text-align:left;display:block}
+.cv .accline{height:6px;background:var(--acc)}
+.cv .smp{position:absolute;right:12px;bottom:8px;font-size:9px;color:#9aa5a7}
+@media print{.cv{min-height:auto}.cv .twocol{min-height:297mm}}
+</style>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Skills library (scope of practice) ---------- */
+var SCOPE=[
+ {id:"assess",name:"Assessment & diagnosis",desc:"History, examination, tests and clinical reasoning.",items:["Subjective history taking","Musculoskeletal examination & special tests","Neurological examination","Cardiorespiratory assessment","Gait & posture analysis","Balance & functional assessment (e.g., Berg, TUG)","Standardised outcome measures (e.g., NPRS, ODI, DASH)","Physiotherapy diagnosis & clinical reasoning","Red flag screening & onward referral","Ergonomic & workstation assessment","Sports injury assessment & return-to-sport testing","Paediatric developmental assessment"]},
+ {id:"interv",name:"Interventions",desc:"Treatment methods within physiotherapy practice.",items:["Therapeutic exercise prescription","Strength & conditioning","Manual therapy (mobilisation & manipulation)","Soft tissue techniques","Electrotherapy & physical agents","Airway clearance & breathing exercises","Taping & strapping","Orthoses & assistive device training","Gait training & mobility aids","Hydrotherapy","Pain science education","Home exercise programmes","Post-operative rehabilitation","Dry needling (with certified training)","Neuro-facilitation techniques","Wound & skin care within physio scope"]},
+ {id:"spec",name:"Specialties",desc:"Areas of clinical focus.",items:["Musculoskeletal & orthopaedic","Sports & exercise","Neurological rehabilitation","Cardiopulmonary","Critical care / ICU","Paediatrics","Geriatrics","Women's & pelvic health","Oncology rehabilitation","Amputee & prosthetic rehabilitation","Vestibular rehabilitation","Community & home-based rehabilitation","Occupational health","Palliative care"]},
+ {id:"promo",name:"Health promotion & prevention",desc:"Keeping people moving and well before injury or illness.",items:["Falls prevention programmes","Injury prevention & screening","Workplace health & ergonomics","Exercise for lifestyle conditions (diabetes, hypertension, obesity)","Physical activity promotion","School & community screening (e.g., scoliosis)","Antenatal & postnatal exercise","Healthy ageing programmes"]},
+ {id:"edu",name:"Education, research & leadership",desc:"Teaching, evidence and running services.",items:["Clinical teaching & student supervision","Patient & carer education","Research & critical appraisal","Clinical audit & quality improvement","Service management & leadership","Interprofessional collaboration","Telehealth consultations","Health policy & advocacy","Curriculum development","Mentoring junior physiotherapists"]},
+ {id:"set",name:"Practice settings",desc:"Where you have worked.",items:["Hospital inpatient","Outpatient / OPD","Private clinic","Home visits","Sports teams & events","Intensive care unit","Rehabilitation centre","Nursing home","Schools","Workplaces","Fitness centre","Telehealth"]}
+];
+/* ---------- Templates ---------- */
+var T=[
+ {id:"ats-classic",name:"ATS Classic",cat:"ats",layout:"single",font:"serif",acc:"#1f2937",hs:"rule",main:["summary","registration","experience","education","skills","settings","certs","research","teaching","cpd","languages","references"]},
+ {id:"ats-clean",name:"ATS Clean",cat:"ats",layout:"single",font:"sans",acc:"#0f766e",hs:"caps",main:["summary","experience","education","registration","skills","settings","certs","research","teaching","cpd","languages","references"]},
+ {id:"ats-compact",name:"ATS Compact",cat:"ats",layout:"single",font:"sans",acc:"#111827",hs:"plain",dense:true,main:["summary","experience","education","skills","registration","certs","settings","research","teaching","cpd","languages","references"]},
+ {id:"ats-executive",name:"ATS Executive",cat:"ats",layout:"single",font:"book",acc:"#1e3a8a",hs:"rule",center:true,main:["summary","experience","registration","education","skills","certs","research","teaching","settings","cpd","languages","references"]},
+ {id:"ats-minimal",name:"ATS Minimal",cat:"ats",layout:"single",font:"sans",acc:"#475569",hs:"caps",airy:true,main:["summary","experience","education","skills","registration","certs","settings","research","teaching","cpd","languages","references"]},
+ {id:"modern-teal",name:"Teal Sidebar",cat:"modern",layout:"sl",font:"sans",acc:"#0f766e",hs:"under",side:["contact","registration","skills","languages","interests"],main:["summary","experience","education","certs","settings","research","teaching","cpd","references"]},
+ {id:"modern-navy",name:"Navy Split",cat:"modern",layout:"sr",font:"sans",acc:"#1e3a8a",hs:"caps",side:["contact","skills","registration","certs","languages"],main:["summary","experience","education","settings","research","teaching","cpd","references"]},
+ {id:"modern-band",name:"Ocean Band",cat:"modern",layout:"band",font:"sans",acc:"#0e7490",band:"#0e7490",bandAcc:"#a5f3fc",hs:"bar",main:["summary","experience","education","skills","registration","certs","settings","research","teaching","cpd","languages","references"]},
+ {id:"modern-coral",name:"Coral Clinic",cat:"modern",layout:"single",font:"sans",acc:"#e0533d",hs:"under",accline:true,main:["summary","experience","skills","education","registration","certs","settings","research","teaching","cpd","languages","references"]},
+ {id:"modern-slate",name:"Slate Columns",cat:"modern",layout:"split",font:"sans",acc:"#334155",hs:"rule",rail:["registration","skills","certs","languages","interests"],main:["summary","experience","education","settings","research","teaching","cpd","references"]},
+ {id:"academic",name:"Academic & Faculty",cat:"specialty",layout:"single",font:"book",acc:"#7f1d1d",hs:"rule",main:["summary","education","research","teaching","experience","registration","skills","certs","cpd","settings","languages","references"]},
+ {id:"sports",name:"Sports Physio",cat:"specialty",layout:"bandsplit",font:"sans",acc:"#16a34a",band:"#0b1220",bandAcc:"#4ade80",hs:"bar",rail:["skills","certs","registration","languages"],main:["summary","experience","education","settings","research","teaching","cpd","references"]},
+ {id:"fresher",name:"Fresher & Intern",cat:"specialty",layout:"single",font:"sans",acc:"#7c3aed",hs:"under",main:["summary","education","experience","skills","certs","registration","research","settings","cpd","languages","interests","references"]},
+ {id:"senior",name:"Senior Clinician",cat:"specialty",layout:"sl",font:"book",acc:"#854d0e",hs:"rule",side:["contact","registration","certs","languages"],main:["summary","experience","skills","education","research","teaching","settings","cpd","references"]},
+ {id:"portfolio",name:"Portfolio with Photo",cat:"specialty",layout:"sl",font:"sans",acc:"#9d174d",hs:"under",photo:true,dark:true,side:["contact","skills","languages","interests"],main:["summary","experience","education","registration","certs","settings","research","teaching","cpd","references"]}
+];
+var FONTS={sans:'"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif',serif:'Georgia,"Times New Roman",Times,serif',book:'"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif'};
+var SWATCHES=["","#0f766e","#1e3a8a","#7f1d1d","#7c3aed","#e0533d","#16a34a","#111827"];
+var CATNAME={ats:"ATS",modern:"Modern",specialty:"Specialty"};
+
+/* ---------- Data ---------- */
+function blank(){return{profile:{dr:false,pt:true,name:"",headline:"",email:"",phone:"",location:"",link:"",summary:"",photo:""},registration:{council:"",regNo:"",memberships:""},education:[],experience:[],skills:[],custom:[],certs:[],research:"",teaching:"",cpd:"",languages:"",interests:"",references:"Available on request",tpl:"ats-clean",acc:""};}
+function sample(){return{profile:{dr:true,pt:true,name:"Arjun Nair",headline:"Sports & Musculoskeletal Physiotherapist",email:"arjun.nair@example.com",phone:"+91 90000 00000",location:"Kochi, Kerala",link:"linkedin.com/in/arjun-nair-pt",summary:"Sports and musculoskeletal physiotherapist with 3+ years of clinic and home-visit experience. I use evidence-informed assessment and progressive loading to help athletes and older adults return to the activities that matter to them.",photo:""},
+registration:{council:"State Allied & Healthcare Council",regNo:"PT-0000-2024",memberships:"Indian Association of Physiotherapists (Life member)"},
+education:[{degree:"Master of Physiotherapy (Sports)",inst:"College of Physiotherapy, Kochi",year:"2022 – 2024",detail:"Dissertation on eccentric loading in patellar tendinopathy"},{degree:"Bachelor of Physiotherapy (BPT)",inst:"College of Physiotherapy, Kochi",year:"2017 – 2022",detail:"Including 6-month compulsory rotatory internship"}],
+experience:[{role:"Sports Physiotherapist",org:"City Sports Rehab Clinic",place:"Kochi",start:"Jun 2024",end:"Present",bullets:"Assess and manage 25+ sports and musculoskeletal injuries each week\nBuild criteria-based return-to-sport programmes with athletes and coaches\nRun injury screening for a district football academy (60 players)"},{role:"Home-Visit Physiotherapist",org:"Freelance",place:"Ernakulam",start:"Aug 2022",end:"May 2024",bullets:"Delivered home-based rehab for post-operative and older adults\nTaught carers safe transfers and home exercise programmes"},{role:"Intern Physiotherapist",org:"District General Hospital",place:"Kochi",start:"Jan 2022",end:"Jun 2022",bullets:"Rotations in orthopaedics, neurology, ICU and paediatrics"}],
+skills:["Sports injury assessment & return-to-sport testing","Musculoskeletal examination & special tests","Standardised outcome measures (e.g., NPRS, ODI, DASH)","Therapeutic exercise prescription","Strength & conditioning","Manual therapy (mobilisation & manipulation)","Taping & strapping","Pain science education","Sports & exercise","Musculoskeletal & orthopaedic","Injury prevention & screening","Falls prevention programmes","Patient & carer education","Research & critical appraisal","Outpatient / OPD","Home visits","Sports teams & events"],custom:[],
+certs:[{name:"Dry Needling – Level 1",issuer:"Accredited CPD provider",year:"2023"},{name:"Kinesio Taping Fundamentals",issuer:"Accredited CPD provider",year:"2022"},{name:"Basic Life Support (BLS)",issuer:"Accredited provider",year:"2024"}],
+research:"Eccentric loading for patellar tendinopathy pain in recreational athletes – MPT dissertation, 2024\nPoster: Injury patterns in amateur football – State physiotherapy conference, 2023",
+teaching:"Guest lectures for BPT students on sports injury assessment, 2025",cpd:"40",languages:"English, Malayalam, Hindi, Tamil",interests:"Photography, running",references:"Available on request",tpl:"ats-clean",acc:""};}
+var S;var KEY="physiocv:v1";var canStore=true;
+try{var raw=localStorage.getItem(KEY);S=raw?Object.assign(blank(),JSON.parse(raw)):sample();}catch(e){canStore=false;S=sample();}
+var SAMPLE=sample();
+
+/* ---------- Helpers ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function lines(s){return String(s||"").split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);}
+function has(v){return String(v||"").trim().length>0;}
+function tplById(id){for(var i=0;i<T.length;i++)if(T[i].id===id)return T[i];return T[1];}
+function hexA(hex,a){var h=hex.replace("#","");var n=parseInt(h,16);return"rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")";}
+function fullName(d){var p=d.profile;var n=has(p.name)?p.name.trim():"Your Name";return(p.dr?"Dr. ":"")+n+(p.pt?" (PT)":"");}
+
+/* ---------- Section renderers ---------- */
+function H(t){return'<h2 class="h">'+esc(t)+'</h2>';}
+function secContact(d){var p=d.profile,o=[];if(has(p.email))o.push("<div>"+esc(p.email)+"</div>");if(has(p.phone))o.push("<div>"+esc(p.phone)+"</div>");if(has(p.location))o.push("<div>"+esc(p.location)+"</div>");if(has(p.link))o.push("<div>"+esc(p.link)+"</div>");return o.length?'<div class="s">'+H("Contact")+'<div class="inline">'+o.join("")+"</div></div>":"";}
+function secSummary(d){return has(d.profile.summary)?'<div class="s">'+H("Profile")+"<p>"+esc(d.profile.summary)+"</p></div>":"";}
+function secReg(d,side){var r=d.registration,o=[];if(has(r.council)||has(r.regNo))o.push("<div><b>Registration:</b> "+esc([r.regNo,r.council].filter(has).join(", "))+"</div>");lines(r.memberships).forEach(function(m){o.push("<div>"+esc(m)+"</div>");});return o.length?'<div class="s">'+H(side?"Registration":"Registration & memberships")+'<div class="inline">'+o.join("")+"</div></div>":"";}
+function secExp(d){var it=d.experience.filter(function(x){return has(x.role)||has(x.org);});if(!it.length)return"";return'<div class="s">'+H("Clinical experience")+it.map(function(x){var dates=[x.start,x.end].filter(has).join(" – ");var b=lines(x.bullets);return'<div class="it"><div class="row"><div class="l"><b>'+esc(x.role)+"</b>"+(has(x.org)||has(x.place)?' <span class="sub">· '+esc([x.org,x.place].filter(has).join(", "))+"</span>":"")+'</div><div class="r">'+esc(dates)+"</div></div>"+(b.length?"<ul>"+b.map(function(l){return"<li>"+esc(l)+"</li>";}).join("")+"</ul>":"")+"</div>";}).join("")+"</div>";}
+function secEdu(d){var it=d.education.filter(function(x){return has(x.degree)||has(x.inst);});if(!it.length)return"";return'<div class="s">'+H("Education")+it.map(function(x){return'<div class="it"><div class="row"><div class="l"><b>'+esc(x.degree)+'</b><div class="sub">'+esc(x.inst)+'</div></div><div class="r">'+esc(x.year)+"</div></div>"+(has(x.detail)?'<div class="sub">'+esc(x.detail)+"</div>":"")+"</div>";}).join("")+"</div>";}
+function groupedSkills(d){var out=[];SCOPE.forEach(function(g){if(g.id==="set")return;var sel=g.items.filter(function(i){return d.skills.indexOf(i)>-1;});if(sel.length)out.push({name:g.name,items:sel});});var c=(d.custom||[]).filter(has);if(c.length)out.push({name:"Other skills",items:c});return out;}
+function secSkills(d,side){var g=groupedSkills(d);if(!g.length)return"";var tpl=tplById(d.tpl);var ats=tpl.cat==="ats";var body;if(side){body=g.map(function(x){return'<div class="grp"><b>'+esc(x.name)+'</b><div class="tagl">'+x.items.map(function(i){return"<span>"+esc(i)+"</span>";}).join("")+"</div></div>";}).join("");}else{body=g.map(function(x){return'<div class="grp"><b>'+esc(x.name)+'</b><span class="inline">'+esc(x.items.join(" · "))+"</span></div>";}).join("");}return'<div class="s">'+H(ats?"Skills":"Core competencies")+body+"</div>";}
+function secSettings(d){var g=SCOPE[5];var sel=g.items.filter(function(i){return d.skills.indexOf(i)>-1;});return sel.length?'<div class="s">'+H("Practice settings")+'<p class="inline">'+esc(sel.join(" · "))+"</p></div>":"";}
+function secCerts(d){var it=d.certs.filter(function(x){return has(x.name);});if(!it.length)return"";return'<div class="s">'+H("Certifications")+it.map(function(x){return'<div class="it"><div class="row"><div class="l"><b>'+esc(x.name)+"</b>"+(has(x.issuer)?'<div class="sub">'+esc(x.issuer)+"</div>":"")+'</div><div class="r">'+esc(x.year)+"</div></div></div>";}).join("")+"</div>";}
+function secList(title,txt){var l=lines(txt);return l.length?'<div class="s">'+H(title)+"<ul>"+l.map(function(x){return"<li>"+esc(x)+"</li>";}).join("")+"</ul></div>":"";}
+function secCPD(d){return has(d.cpd)?'<div class="s">'+H("Continuing professional development")+"<p>"+esc(d.cpd)+" CPD hours completed in the last 12 months.</p></div>":"";}
+function secText(title,v){return has(v)?'<div class="s">'+H(title)+'<p class="inline">'+esc(v)+"</p></div>":"";}
+function sec(id,d,side){switch(id){case"contact":return secContact(d);case"summary":return secSummary(d);case"registration":return secReg(d,side);case"experience":return secExp(d);case"education":return secEdu(d);case"skills":return secSkills(d,side);case"settings":return secSettings(d);case"certs":return secCerts(d);case"research":return secList("Research & presentations",d.research);case"teaching":return secList("Teaching",d.teaching);case"cpd":return secCPD(d);case"languages":return secText("Languages",d.languages);case"interests":return secText("Interests",d.interests);case"references":return secText("References",d.references);}return"";}
+function contactLine(d){var p=d.profile;var c=[p.email,p.phone,p.location,p.link].filter(has).map(function(x){return"<span>"+esc(x)+"</span>";});return c.length?'<div class="contact">'+c.join("")+"</div>":"";}
+function header(d,withContact){var p=d.profile;return'<div class="hdr"><h1 class="name">'+esc(fullName(d))+"</h1>"+(has(p.headline)?'<p class="headline">'+esc(p.headline)+"</p>":"")+(withContact?contactLine(d):"")+"</div>";}
+
+function renderCV(d,tplId,isSample){
+ var t=tplById(tplId||d.tpl);var acc=(!isSample&&d.acc)?d.acc:t.acc;
+ var cls=["cv","hs-"+t.hs];if(t.dense)cls.push("dense");if(t.airy)cls.push("airy");if(t.center)cls.push("center");if(t.layout==="sl")cls.push("sl");if(t.layout==="sr")cls.push("sr");if(t.dark)cls.push("sidedark");
+ var style="--cvfont:"+FONTS[t.font]+";--acc:"+acc+";--accSoft:"+hexA(acc,.12)+";--accSoft2:"+hexA(acc,.08)+";--band:"+(t.band||acc)+";--bandAcc:"+(t.bandAcc||"#fff");
+ var dd=Object.assign({},d,{tpl:t.id});
+ var html="";
+ function many(ids,side){return(ids||[]).map(function(i){return sec(i,dd,side);}).join("");}
+ if(t.layout==="single"){html=(t.accline?'<div class="accline"></div>':"")+'<div class="pad">'+header(dd,true)+many(t.main)+"</div>";}
+ else if(t.layout==="sl"||t.layout==="sr"){var photo=(t.photo&&d.profile.photo)?'<img class="photo" alt="" src="'+esc(d.profile.photo)+'">':(t.photo?'<div class="photo" style="background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:34px;font-weight:800;color:#fff">'+esc((d.profile.name||"Y").trim().charAt(0).toUpperCase()||"Y")+"</div>":"");var side='<aside class="side">'+photo+many(t.side,true)+"</aside>";var main='<div class="main">'+header(dd,false)+'<div style="height:14px"></div>'+many(t.main)+"</div>";html='<div class="twocol">'+(t.layout==="sl"?side+main:main+side)+"</div>";}
+ else if(t.layout==="band"){html='<div class="band">'+header(dd,true)+'</div><div class="pad" style="padding-top:26px">'+many(t.main)+"</div>";}
+ else if(t.layout==="bandsplit"){html='<div class="band">'+header(dd,true)+'</div><div class="pad" style="padding-top:26px"><div class="split"><div>'+many(t.main)+'</div><div class="rail">'+many(t.rail,true)+"</div></div></div>";}
+ else if(t.layout==="split"){html='<div class="pad">'+header(dd,true)+'<div style="height:6px"></div><div class="split"><div>'+many(t.main)+'</div><div class="rail">'+many(t.rail,true)+"</div></div></div>";}
+ return'<div class="'+cls.join(" ")+'" style="'+style+'">'+html+(isSample?'<div class="smp">Sample</div>':"")+"</div>";
+}
+
+/* ---------- Form definition ---------- */
+var STEPS=[{id:"profile",name:"Profile"},{id:"registration",name:"Registration"},{id:"education",name:"Education"},{id:"experience",name:"Experience"},{id:"skills",name:"Skills & scope"},{id:"certs",name:"Certifications"},{id:"academic",name:"Research & teaching"},{id:"extras",name:"Extras"}];
+var LISTS={
+ education:[{k:"degree",l:"Degree",ph:"e.g., Bachelor of Physiotherapy (BPT)"},{k:"inst",l:"College or university",ph:"Institution name"},{k:"year",l:"Years",ph:"2019 – 2024"},{k:"detail",l:"Details (optional)",ph:"Internship, distinction, dissertation"}],
+ experience:[{k:"role",l:"Role",ph:"e.g., Physiotherapist"},{k:"org",l:"Hospital, clinic or team",ph:"Organisation"},{k:"place",l:"City",ph:"City"},{k:"start",l:"Start",ph:"Jun 2023"},{k:"end",l:"End",ph:"Present"},{k:"bullets",l:"What you did (one point per line)",ph:"Start each line with an action, e.g., Managed 20+ post-op knee patients a week",ta:true,full:true}],
+ certs:[{k:"name",l:"Certification",ph:"e.g., Dry Needling Level 1"},{k:"issuer",l:"Issued by",ph:"Provider"},{k:"year",l:"Year",ph:"2024"}]
+};
+var EMPTY={education:{degree:"",inst:"",year:"",detail:""},experience:{role:"",org:"",place:"",start:"",end:"",bullets:""},certs:{name:"",issuer:"",year:""}};
+function f(path,label,ph,opt){opt=opt||{};var v=get(path);var id="f_"+path.replace(/\./g,"_");return'<div class="fld'+(opt.full?" full":"")+'"><label for="'+id+'">'+esc(label)+"</label>"+(opt.ta?'<textarea id="'+id+'" data-f="'+path+'" placeholder="'+esc(ph)+'">'+esc(v)+"</textarea>":'<input id="'+id+'" type="'+(opt.type||"text")+'" data-f="'+path+'" placeholder="'+esc(ph)+'" value="'+esc(v)+'">')+"</div>";}
+function get(path){var o=S;path.split(".").forEach(function(k){o=o==null?"":o[k];});return o==null?"":o;}
+function set(path,val){var ks=path.split(".");var o=S;for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val;}
+function listEditor(name,title){var arr=S[name];var defs=LISTS[name];var h=arr.map(function(it,i){return'<div class="item"><div class="itemhead"><b>'+esc(it[defs[0].k]||(title+" "+(i+1)))+'</b><div class="ibtns"><button type="button" class="ib" data-mv="'+name+'" data-i="'+i+'" data-d="-1" aria-label="Move up">↑</button><button type="button" class="ib" data-mv="'+name+'" data-i="'+i+'" data-d="1" aria-label="Move down">↓</button><button type="button" class="ib" data-rm="'+name+'" data-i="'+i+'">Remove</button></div></div><div class="grid2">'+defs.map(function(df){var id="l_"+name+"_"+i+"_"+df.k;return'<div class="fld'+(df.full?" full":"")+'"><label for="'+id+'">'+esc(df.l)+"</label>"+(df.ta?'<textarea id="'+id+'" data-l="'+name+'" data-i="'+i+'" data-k="'+df.k+'" placeholder="'+esc(df.ph)+'">'+esc(it[df.k])+"</textarea>":'<input id="'+id+'" data-l="'+name+'" data-i="'+i+'" data-k="'+df.k+'" placeholder="'+esc(df.ph)+'" value="'+esc(it[df.k])+'">')+"</div>";}).join("")+"</div></div>";}).join("");return'<div id="list_'+name+'">'+h+'</div><button type="button" class="add" data-add="'+name+'">+ Add '+esc(title.toLowerCase())+"</button>";}
+function skillsPane(){var n=S.skills.length+(S.custom||[]).length;return'<div class="fld" style="margin-bottom:14px"><label for="skSearch">Search skills</label><input id="skSearch" placeholder="e.g., taping, ICU, falls"></div><p class="hint" id="skCount">'+n+' selected. Tick only what you can show in your work, so interviewers can ask you about any of it.</p>'+SCOPE.map(function(g){return'<div class="sgroup" data-g="'+g.id+'"><h4>'+esc(g.name)+"</h4><p>"+esc(g.desc)+'</p><div class="sk">'+g.items.map(function(i){return'<button type="button" class="skb" data-sk="'+esc(i)+'" aria-pressed="'+(S.skills.indexOf(i)>-1)+'">'+esc(i)+"</button>";}).join("")+"</div></div>";}).join("")+'<div class="sgroup"><h4>Your own skills</h4><p>Anything else within physiotherapy scope. Separate with commas.</p><div class="fld"><input id="customSk" placeholder="e.g., Blood flow restriction training, Pilates-based rehab" value="'+esc((S.custom||[]).join(", "))+'"></div></div><p class="hint">Groups follow World Physiotherapy\'s description of physiotherapy. Prescribing medicines is outside physio scope and isn\'t listed.</p>';}
+function paneHTML(id){switch(id){
+ case"profile":return"<h3>Profile</h3><p class=\"hint\">How your name and contact details appear at the top.</p><div class=\"grid2\">"+f("profile.name","Full name","Your name")+f("profile.headline","Headline","e.g., Neuro Physiotherapist")+f("profile.email","Email","you@example.com",{type:"email"})+f("profile.phone","Phone","+91")+f("profile.location","City","City, State")+f("profile.link","LinkedIn or website","linkedin.com/in/…")+'<div class="fld full" style="flex-direction:row;gap:18px;flex-wrap:wrap"><label class="toggle"><input type="checkbox" data-c="profile.dr"'+(S.profile.dr?" checked":"")+'> Show "Dr." before my name</label><label class="toggle"><input type="checkbox" data-c="profile.pt"'+(S.profile.pt?" checked":"")+'> Show "(PT)" after my name</label></div>'+f("profile.summary","Professional summary (2–3 lines)","Who you help, your focus, and one result you're proud of.",{ta:true,full:true})+'<div class="fld full"><label for="photoIn">Photo (only shows in the Portfolio template)</label><input id="photoIn" type="file" accept="image/*"><button type="button" class="ib" id="photoRm" style="align-self:flex-start;margin-top:4px">Remove photo</button></div></div>';
+ case"registration":return"<h3>Registration</h3><p class=\"hint\">Employers in India look for your council registration. Add memberships one per line.</p><div class=\"grid2\">"+f("registration.council","Council","e.g., State Allied & Healthcare Council")+f("registration.regNo","Registration number","Registration no.")+f("registration.memberships","Memberships (one per line)","e.g., Indian Association of Physiotherapists",{ta:true,full:true})+"</div>";
+ case"education":return"<h3>Education</h3><p class=\"hint\">Most recent first. Include your internship.</p>"+listEditor("education","Education");
+ case"experience":return"<h3>Clinical experience</h3><p class=\"hint\">Use numbers where you can: patients per week, programmes run, outcomes improved.</p>"+listEditor("experience","Role");
+ case"skills":return"<h3>Skills & scope of practice</h3>"+skillsPane();
+ case"certs":return"<h3>Certifications</h3><p class=\"hint\">Courses like dry needling, taping, BLS, manual therapy or Pilates.</p>"+listEditor("certs","Certification");
+ case"academic":return"<h3>Research & teaching</h3><p class=\"hint\">One item per line. Great for academic and faculty roles.</p><div class=\"grid2\">"+f("research","Research, publications & presentations","Title – journal or conference, year",{ta:true,full:true})+f("teaching","Teaching","e.g., Clinical supervisor for BPT interns, 2025",{ta:true,full:true})+"</div>";
+ case"extras":return"<h3>Extras</h3><p class=\"hint\">Finishing touches.</p><div class=\"grid2\">"+f("cpd","CPD hours (last 12 months)","e.g., 30",{type:"number"})+f("languages","Languages","English, Malayalam")+f("interests","Interests","e.g., Photography, running")+f("references","References","Available on request")+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn" id="loadSample">Load sample CV</button><button type="button" class="btn" id="clearAll">Start blank</button></div>';
+}return"";}
+
+/* ---------- UI build ---------- */
+var stepsEl=document.getElementById("steps"),panesEl=document.getElementById("panes");var cur=0;
+function buildForm(){stepsEl.innerHTML=STEPS.map(function(s,i){return'<button type="button" class="step" role="tab" data-s="'+i+'" aria-selected="'+(i===cur)+'">'+(i+1)+". "+esc(s.name)+"</button>";}).join("");panesEl.innerHTML=STEPS.map(function(s,i){return'<div class="pane'+(i===cur?" on":"")+'" data-p="'+i+'">'+paneHTML(s.id)+"</div>";}).join("");updNav();}
+function go(i){cur=Math.max(0,Math.min(STEPS.length-1,i));stepsEl.querySelectorAll(".step").forEach(function(b,j){b.setAttribute("aria-selected",j===cur);});panesEl.querySelectorAll(".pane").forEach(function(p,j){p.classList.toggle("on",j===cur);});updNav();var a=stepsEl.querySelector('[data-s="'+cur+'"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"center"});}
+function updNav(){document.getElementById("prevStep").style.visibility=cur===0?"hidden":"visible";document.getElementById("nextStep").textContent=cur===STEPS.length-1?"Download PDF":"Next";}
+function rebuildPane(id){var i=STEPS.findIndex(function(s){return s.id===id;});var p=panesEl.querySelector('[data-p="'+i+'"]');if(p)p.innerHTML=paneHTML(id);}
+stepsEl.addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(b)go(+b.dataset.s);});
+document.getElementById("prevStep").onclick=function(){go(cur-1);};
+document.getElementById("nextStep").onclick=function(){if(cur===STEPS.length-1)doPrint();else go(cur+1);};
+panesEl.addEventListener("input",function(e){var t=e.target;if(t.dataset.f){set(t.dataset.f,t.value);changed();}else if(t.dataset.l){S[t.dataset.l][+t.dataset.i][t.dataset.k]=t.value;changed();if(t.dataset.k===LISTS[t.dataset.l][0].k){var hb=t.closest(".item").querySelector(".itemhead b");if(hb)hb.textContent=t.value||"Untitled";}}else if(t.id==="customSk"){S.custom=t.value.split(",").map(function(x){return x.trim();}).filter(Boolean);skCount();changed();}else if(t.id==="skSearch"){var q=t.value.toLowerCase().trim();panesEl.querySelectorAll(".skb").forEach(function(b){b.style.display=!q||b.dataset.sk.toLowerCase().indexOf(q)>-1?"":"none";});}});
+panesEl.addEventListener("change",function(e){var t=e.target;if(t.dataset.c){set(t.dataset.c,t.checked);changed();}if(t.id==="photoIn"&&t.files&&t.files[0]){var fr=new FileReader();fr.onload=function(){shrink(fr.result,function(u){S.profile.photo=u;changed();});};fr.readAsDataURL(t.files[0]);}});
+panesEl.addEventListener("click",function(e){var t=e.target;
+ if(t.dataset.sk!==undefined){var k=t.dataset.sk;var i=S.skills.indexOf(k);if(i>-1)S.skills.splice(i,1);else S.skills.push(k);t.setAttribute("aria-pressed",i<0);skCount();changed();}
+ else if(t.dataset.add){S[t.dataset.add].push(Object.assign({},EMPTY[t.dataset.add]));rebuildPane(t.dataset.add);changed();var items=panesEl.querySelectorAll("#list_"+t.dataset.add+" .item");var last=items[items.length-1];if(last){var inp=last.querySelector("input,textarea");if(inp)inp.focus();}}
+ else if(t.dataset.rm){S[t.dataset.rm].splice(+t.dataset.i,1);rebuildPane(t.dataset.rm);changed();}
+ else if(t.dataset.mv){var arr=S[t.dataset.mv],a=+t.dataset.i,b=a+(+t.dataset.d);if(b>=0&&b<arr.length){var x=arr[a];arr[a]=arr[b];arr[b]=x;rebuildPane(t.dataset.mv);changed();}}
+ else if(t.id==="loadSample"){var keep={tpl:S.tpl,acc:S.acc};S=Object.assign(sample(),keep);buildForm();go(cur);changed();}
+ else if(t.id==="clearAll"){if(window.confirm?confirmSafe("Clear every field and start blank?"):true){var k2={tpl:S.tpl,acc:S.acc};S=Object.assign(blank(),k2);buildForm();go(0);changed();}}
+ else if(t.id==="photoRm"){S.profile.photo="";changed();}
+});
+function confirmSafe(m){try{return window.confirm(m);}catch(e){return true;}}
+function skCount(){var el=document.getElementById("skCount");if(el)el.firstChild.textContent=(S.skills.length+(S.custom||[]).length)+" selected. Tick only what you can show in your work, so interviewers can ask you about any of it.";}
+function shrink(src,cb){var img=new Image();img.onload=function(){var m=360,w=img.width,h=img.height,s=Math.min(1,m/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);try{cb(c.toDataURL("image/jpeg",.82));}catch(e){cb(src);}};img.onerror=function(){cb("");};img.src=src;}
+
+/* ---------- Preview ---------- */
+var sheet=document.getElementById("sheet"),scaler=document.getElementById("scaler"),stage=document.getElementById("stage"),meter=document.getElementById("meter"),statusEl=document.getElementById("status");
+var timer=null;function changed(){clearTimeout(timer);timer=setTimeout(function(){render();save();if(typeof cloudSave==="function")cloudSave();},120);}
+function render(){sheet.innerHTML=renderCV(S);fit();measure();}
+function fit(){var w=stage.clientWidth-28;var s=Math.min(1,w/794);scaler.style.transform="scale("+s+")";var h=sheet.firstChild?sheet.firstChild.scrollHeight:1123;scaler.style.height=h+"px";stage.style.height=(h*s+28)+"px";}
+function measure(){var cv=sheet.firstChild;if(!cv)return;var inner=cv.querySelector(".pad,.twocol");var h=cv.scrollHeight;var pages=Math.max(1,Math.ceil((h-4)/1123));var over=false;cv.querySelectorAll("*").forEach(function(el){if(el.scrollWidth>el.clientWidth+2&&getComputedStyle(el).overflow!=="visible")over=true;});if(cv.scrollWidth>cv.clientWidth+2)over=true;meter.className="meter "+(over||pages>2?"warn":"ok");meter.textContent=over?"Some text is too wide":(pages===1?"1 page":pages+" pages")+(pages>2?" · aim for 2":"");}
+function save(){if(!canStore){statusEl.textContent="Your browser isn't saving here, so download your CV before you leave.";return;}try{localStorage.setItem(KEY,JSON.stringify(S));statusEl.textContent=me?"Saving to your account…":"Saved on this device.";}catch(e){statusEl.textContent="Couldn't save on this device (the photo may be too large). Download your CV before you leave.";}}
+window.addEventListener("resize",function(){fit();});
+
+/* template select + colours */
+var sel=document.getElementById("tplSelect");sel.innerHTML=["ats","modern","specialty"].map(function(c){return'<optgroup label="'+CATNAME[c]+'">'+T.filter(function(t){return t.cat===c;}).map(function(t){return'<option value="'+t.id+'">'+esc(t.name)+"</option>";}).join("")+"</optgroup>";}).join("");
+function setTpl(id){S.tpl=id;S.acc="";sel.value=id;markGallery();buildColors();changed();}
+sel.onchange=function(){setTpl(sel.value);};
+var colorsEl=document.getElementById("colors");
+function buildColors(){var t=tplById(S.tpl);colorsEl.innerHTML=SWATCHES.map(function(c){var col=c||t.acc;return'<button type="button" class="sw" data-c="'+c+'" style="background:'+col+'" aria-label="'+(c?"Colour "+c:"Template colour")+'" aria-pressed="'+((S.acc||"")===c)+'"></button>';}).join("");}
+colorsEl.onclick=function(e){var b=e.target.closest(".sw");if(!b)return;S.acc=b.dataset.c;buildColors();changed();};
+
+/* gallery */
+var gal=document.getElementById("gallery");var filt="all";
+function buildGallery(){gal.innerHTML=T.map(function(t){return'<button type="button" class="tcard" data-t="'+t.id+'" data-cat="'+t.cat+'" aria-pressed="'+(t.id===S.tpl)+'"><div class="thumb"><div>'+renderCV(SAMPLE,t.id,true)+'</div></div><div class="tmeta"><b>'+esc(t.name)+'</b><span class="tag">'+CATNAME[t.cat]+"</span></div></button>";}).join("");scaleThumbs();applyFilter();}
+function scaleThumbs(){gal.querySelectorAll(".thumb").forEach(function(th){var s=th.clientWidth/794;th.firstChild.style.transform="scale("+s+")";});}
+function markGallery(){gal.querySelectorAll(".tcard").forEach(function(c){c.setAttribute("aria-pressed",c.dataset.t===S.tpl);});}
+function applyFilter(){gal.querySelectorAll(".tcard").forEach(function(c){c.style.display=filt==="all"||c.dataset.cat===filt?"":"none";});scaleThumbs();}
+gal.onclick=function(e){var c=e.target.closest(".tcard");if(!c)return;setTpl(c.dataset.t);var b=document.getElementById("builder");if(b.scrollIntoView)b.scrollIntoView({behavior:"smooth"});};
+document.getElementById("tfilter").onclick=function(e){var b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;this.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b);});applyFilter();};
+window.addEventListener("resize",scaleThumbs);
+
+/* scope guide cards */
+document.getElementById("scopeGrid").innerHTML=SCOPE.map(function(g){return'<div class="scard"><h3>'+esc(g.name)+"</h3><ul>"+g.items.slice(0,6).map(function(i){return"<li>"+esc(i)+"</li>";}).join("")+(g.items.length>6?"<li>…and "+(g.items.length-6)+" more in the builder</li>":"")+"</ul></div>";}).join("");
+
+/* ---------- Export ---------- */
+var dl=null;try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(x){dl=x;}).catch(function(){});}}catch(e){}
+var printRoot=document.getElementById("printRoot");
+function doPrint(){printRoot.innerHTML=renderCV(S);try{window.print();statusEl.textContent='In the print window, choose "Save as PDF" and turn off headers and footers. If no window opened, use the Word button.';}catch(e){statusEl.textContent="Printing is blocked here. Use the Word button, or open this page in its own tab.";}}
+window.addEventListener("beforeprint",function(){printRoot.innerHTML=renderCV(S);});
+document.getElementById("pdfBtn").onclick=doPrint;
+document.getElementById("docBtn").onclick=function(){var css=document.getElementById("cvcss").textContent;var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(fullName(S))+" CV</title><style>body{margin:0}"+css+"</style></head><body>"+renderCV(S)+"</body></html>";var fname=((S.profile.name||"physio").trim().replace(/[^a-z0-9]+/gi,"-")||"physio")+"-cv.doc";if(dl){dl.save({filename:fname,data:"\ufeff"+html}).then(function(){statusEl.textContent="Word file saved. For the neatest layout, use Download PDF.";}).catch(function(){statusEl.textContent="The download didn't go through. Try again, or use Download PDF.";});return;}try{var blob=new Blob(["\ufeff",html],{type:"application/msword"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=((S.profile.name||"physio").trim().replace(/[^a-z0-9]+/gi,"-")||"physio")+"-cv.doc";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);statusEl.textContent="Word file downloaded. For the neatest layout, use Download PDF.";}catch(e){statusEl.textContent="Downloads are blocked here. Open this page in its own tab to download.";}};
+
+/* ---------- Accounts ---------- */
+var modal=document.getElementById("authModal"),mode="signup",backend=false,me=null,cloudTimer=null;
+var authForm=document.getElementById("authForm"),acctView=document.getElementById("acctView"),authMsg=document.getElementById("authMsg");
+function showMsg(t){authMsg.textContent=t;authMsg.style.display=t?"block":"none";}
+function apiCall(method,url,body){return fetch(url,{method:method,credentials:"same-origin",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok)throw new Error(j.error||"Something went wrong. Please try again.");return j;});});}
+function openAuth(m){showMsg("");modal.classList.add("on");if(me){mode="account";}else{mode=m;}setMode();setTimeout(function(){var el=document.getElementById(mode==="signup"?"aName":mode==="login"?"aEmail":"acctExport");if(el)el.focus();},30);}
+function setMode(){var acct=mode==="account";modal.querySelector(".mtabs").style.display=acct?"none":"";authForm.style.display=acct?"none":"";acctView.style.display=acct?"":"none";
+ modal.querySelectorAll("[data-mt]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.mt===mode);});modal.querySelectorAll("[data-only]").forEach(function(el){el.style.display=el.dataset.only===mode?"":"none";});
+ document.getElementById("authSubmit").textContent=mode==="signup"?"Create free account":"Log in";
+ document.getElementById("authTitle").textContent=acct?"Your account":mode==="signup"?"Create your free account":"Welcome back";
+ if(acct&&me)document.getElementById("acctWho").textContent=(me.name?me.name+" · ":"")+me.email;}
+function setNav(){var li=document.querySelector('[data-auth="login"]'),su=document.querySelector('[data-auth="signup"]');if(me){li.style.display="none";su.textContent="My account";}else{li.style.display="";su.textContent="Sign up free";}}
+document.querySelectorAll("[data-auth]").forEach(function(b){b.onclick=function(){openAuth(b.dataset.auth);};});
+modal.querySelectorAll("[data-mt]").forEach(function(b){b.onclick=function(){mode=b.dataset.mt;showMsg("");setMode();};});
+document.getElementById("authClose").onclick=function(){modal.classList.remove("on");};
+modal.onclick=function(e){if(e.target===modal)modal.classList.remove("on");};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")modal.classList.remove("on");});
+document.getElementById("privLink").onclick=function(){modal.classList.remove("on");document.getElementById("privacy").open=true;};
+function cloudSave(){if(!me)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(function(){apiCall("PUT","/api/cv",{cv:S}).then(function(){statusEl.textContent="Saved to your account.";}).catch(function(e){statusEl.textContent="Saved on this device, but not to your account yet: "+e.message;});},1200);}
+function afterLogin(user){me=user;setNav();apiCall("GET","/api/cv").then(function(j){if(j.cv&&typeof j.cv==="object"){S=Object.assign(blank(),j.cv);buildForm();sel.value=tplById(S.tpl).id;buildColors();markGallery();render();save();statusEl.textContent="Your saved CV is loaded.";}else{cloudSave();}}).catch(function(){});}
+authForm.onsubmit=function(e){e.preventDefault();
+ if(!backend){if(mode==="signup"&&!document.getElementById("aConsent").checked){showMsg("Please tick the consent box to create an account.");return;}document.getElementById("aPass").value="";showMsg("Accounts work on the live PhysioCV website. Here, your CV keeps saving on this device, and nothing you typed was sent or stored.");return;}
+ var email=document.getElementById("aEmail").value.trim(),pw=document.getElementById("aPass").value;
+ if(mode==="signup"&&!document.getElementById("aConsent").checked){showMsg("Please tick the consent box to create an account.");return;}
+ var btn=document.getElementById("authSubmit");btn.disabled=true;showMsg("");
+ var req=mode==="signup"?apiCall("POST","/api/signup",{name:document.getElementById("aName").value.trim(),email:email,password:pw,consent:true}):apiCall("POST","/api/login",{email:email,password:pw});
+ req.then(function(j){document.getElementById("aPass").value="";modal.classList.remove("on");afterLogin(j.user);statusEl.textContent=mode==="signup"?"Account created. Your CV now saves to your account.":"Logged in.";}).catch(function(err){showMsg(err.message);}).then(function(){btn.disabled=false;});};
+document.getElementById("acctLogout").onclick=function(){apiCall("POST","/api/logout",{}).catch(function(){}).then(function(){me=null;setNav();modal.classList.remove("on");statusEl.textContent="Logged out. Your CV is still on this device.";});};
+document.getElementById("acctExport").onclick=function(){apiCall("GET","/api/account").then(function(j){var txt=JSON.stringify(j,null,2);if(dl){return dl.save({filename:"physiocv-my-data.json",data:txt});}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="physiocv-my-data.json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}).then(function(){showMsg("Your data file is downloading.");}).catch(function(e){showMsg(e.message);});};
+document.getElementById("acctDelete").onclick=function(){if(!confirmSafe("Delete your account and saved CV for good? This can't be undone."))return;apiCall("DELETE","/api/account",{}).then(function(){me=null;setNav();modal.classList.remove("on");statusEl.textContent="Your account and saved CV were deleted. The copy on this device stays until you clear it.";}).catch(function(e){showMsg(e.message);});};
+if(location.protocol==="http:"||location.protocol==="https:"){fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&"user" in j){backend=true;if(j.user)afterLogin(j.user);}}).catch(function(){});}
+
+/* theme */
+var themeBtn=document.getElementById("themeBtn");
+themeBtn.onclick=function(){var r=document.documentElement;var dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";};
+
+/* init */
+buildForm();sel.value=tplById(S.tpl).id;S.tpl=sel.value;buildColors();buildGallery();render();
+setTimeout(function(){fit();scaleThumbs();measure();},200);
+})();
+</script>
+</body>
+</html>
