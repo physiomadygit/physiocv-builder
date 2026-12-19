@@ -43,7 +43,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1
 .pv-h{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0f766e;margin:12px 0 6px}
 .pv-l{height:6px;border-radius:4px;background:#e5ecec;margin:5px 0}.w90{width:90%}.w80{width:80%}.w75{width:75%}.w70{width:70%}.w60{width:60%}
 .pv-tags{display:flex;flex-wrap:wrap;gap:4px}.pv-tags span{font-size:9.5px;padding:3px 7px;border-radius:6px;background:#ccfbf1;color:#115e59;font-weight:600;white-space:nowrap}
-.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:0 14px 30px rgba(13,27,30,.12);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;backdrop-filter:blur(6px)}
+.hchip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:0 14px 30px rgba(13,27,30,.12);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;backdrop-filter:blur(6px)}
 .c1{left:4%;top:70px;animation:hfloat 5s ease-in-out infinite .4s}
 .c2{right:2%;top:190px;animation:hfloat 7s ease-in-out infinite .8s}
 .c3{left:10%;bottom:28px;animation:hfloat 6s ease-in-out infinite 1.2s}
@@ -56,7 +56,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1
 .hstats b{display:block;font-size:24px;letter-spacing:-.02em}.hstats span{display:block;color:var(--ink2);font-size:14px;overflow-wrap:break-word}
 @media (max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}.hero-art{height:400px;transform:scale(.88);margin:-20px 0 -30px}.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hstats div:nth-child(3){border-left:0}.hstats div:nth-child(n+3){border-top:1px solid var(--line)}.c1{left:auto;right:4%;top:0}.c3{bottom:10px}}
 @media (max-width:420px){.hero{padding-top:36px}.hero-art{transform:scale(.78);margin:-50px -20px -60px}.c2{right:-2%}.hstats div{padding:14px}}
-@media (prefers-reduced-motion:reduce){.p1,.chip{animation:none}.hbtn,.hpill{transition:none}}
+@media (prefers-reduced-motion:reduce){.p1,.hchip{animation:none}.hbtn,.hpill{transition:none}}
 </style>
 </head>
 <body>
@@ -91,9 +91,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1
 <div class="pv-h">Education</div><div class="pv-l w80"></div><div class="pv-l w60"></div>
 <div class="pv-h">Certifications</div><div class="pv-l w75"></div>
 </div>
-<div class="chip c1"><span class="ck">✓</span>ATS-friendly</div>
-<div class="chip c2"><span class="sw"><i style="background:#0f766e"></i><i style="background:#1e3a8a"></i><i style="background:#7c3aed"></i><i style="background:#e85d4a"></i></span>Your colours</div>
-<div class="chip c3"><span class="pdf">PDF</span>A4, ready to send</div>
+<div class="hchip c1"><span class="ck">✓</span>ATS-friendly</div>
+<div class="hchip c2"><span class="sw"><i style="background:#0f766e"></i><i style="background:#1e3a8a"></i><i style="background:#7c3aed"></i><i style="background:#e85d4a"></i></span>Your colours</div>
+<div class="hchip c3"><span class="pdf">PDF</span>A4, ready to send</div>
 </div>
 </div>
 <div class="hstats">
