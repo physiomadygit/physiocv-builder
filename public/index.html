@@ -333,7 +333,7 @@ certs:[{name:"Sports trauma & emergency care course",issuer:"Accredited provider
 research:"Eccentric loading for patellar tendinopathy pain in recreational athletes – MPT dissertation, 2024\nPoster: Injury patterns in amateur football – State physiotherapy conference, 2023",
 teaching:"Guest lectures for BPT students on sports injury assessment, 2025",cpd:"40",languages:"English, Malayalam, Hindi, Tamil",interests:"Photography, running",references:"Available on request",tpl:"ats-clean",acc:"",niche:"general"};}
 var S;var KEY="physiocv:v1";var canStore=true;
-try{var raw=localStorage.getItem(KEY);S=raw?Object.assign(blank(),JSON.parse(raw)):sample();(S.education||[]).forEach(function(x){if(x.year&&!x.ys&&!x.ye){var m=String(x.year).split(/\s*[–-]\s*/);x.ys=m[0]||"";x.ye=m[1]||"";}});}catch(e){canStore=false;S=sample();}
+try{var raw=localStorage.getItem(KEY);var parsed=raw?JSON.parse(raw):null;S=parsed?Object.assign(blank(),parsed):sample();if(parsed&&!parsed.niche&&(parsed.teams||[]).length)S.niche="sports";(S.education||[]).forEach(function(x){if(x.year&&!x.ys&&!x.ye){var m=String(x.year).split(/\s*[–-]\s*/);x.ys=m[0]||"";x.ye=m[1]||"";}});}catch(e){canStore=false;S=sample();}
 var SAMPLE=sample();
 
 /* ---------- Helpers ---------- */
