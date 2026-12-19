@@ -594,45 +594,5 @@ setTimeout(function(){fit();scaleThumbs();measure();},200);
 
 document.querySelectorAll(".hpill").forEach(function(b){b.onclick=function(){var sel=document.getElementById("nicheSel");if(sel){sel.value=b.dataset.niche;sel.dispatchEvent(new Event("change",{bubbles:true}));}var el=document.getElementById("builder");if(el)el.scrollIntoView({behavior:"smooth"});};});
 </script>
-<script id="qaScript">
-(function(){if(location.search.indexOf("qa=1")<0)return;
-function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-function vis(el,win){var cs=win.getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden"||+cs.opacity===0)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0;}
-function name(el){var s=el.tagName.toLowerCase();if(el.id)s+="#"+el.id;if(el.className&&typeof el.className==="string")s+="."+el.className.trim().split(/\s+/).slice(0,2).join(".");return s+' "'+(el.textContent||el.value||"").trim().slice(0,40)+'"';}
-function hasText(el){for(var n of el.childNodes)if(n.nodeType===3&&n.textContent.trim())return true;return false;}
-function check(doc,win,label,root){
- var res=[];root=root||doc.body;
- var de=doc.documentElement;if(de.scrollWidth>win.innerWidth+1)res.push("PAGE scrolls sideways: "+de.scrollWidth+" > "+win.innerWidth);
- var els=[...root.querySelectorAll("*")].filter(function(e){return !e.closest(".hidden-skip")&&!e.closest(".thumb")&&!e.closest("details:not([open]) > :not(summary)")&&vis(e,win)});
- var leaves=[];
- els.forEach(function(e){
-  var cs=win.getComputedStyle(e);
-  if(hasText(e)||/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.tagName)){
-   if(e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&cs.overflowX==="visible"&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)&&cs.display!=="inline")res.push("TEXT SPILLS: "+name(e)+" ("+e.scrollWidth+">"+e.clientWidth+")");
-   if(cs.textOverflow==="ellipsis"&&e.scrollWidth>e.clientWidth+1)res.push("TEXT CUT WITH …: "+name(e));
-   var r=e.getBoundingClientRect();
-   if(r.right>win.innerWidth+1&&!e.closest(".steps")&&!e.closest("[style*='overflow']"))res.push("OFF SCREEN RIGHT: "+name(e)+" right="+Math.round(r.right));
-   if(hasText(e))leaves.push([e,r]);
-  }
- });
- // clipped by an overflow:hidden ancestor
- leaves.forEach(function(p){var e=p[0],r=p[1],a=e.parentElement;while(a&&a!==doc.body){var cs=win.getComputedStyle(a);if(cs.overflow==="hidden"||cs.overflowX==="hidden"){var ar=a.getBoundingClientRect();if(r.right>ar.right+2||r.left<ar.left-2){if(!a.closest("#sheet")||true)res.push("TEXT CLIPPED: "+name(e)+" inside "+name(a));}break;}a=a.parentElement;}});
- // overlaps between separate text leaves
- for(var i=0;i<leaves.length;i++)for(var j=i+1;j<leaves.length;j++){var A=leaves[i],B=leaves[j];if(A[0].contains(B[0])||B[0].contains(A[0]))continue;if(A[0].parentElement===B[0].parentElement&&win.getComputedStyle(A[0]).display==="inline"&&win.getComputedStyle(B[0]).display==="inline")continue;var a=A[1],b=B[1];var ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(ox>3&&oy>3){res.push("OVERLAP: "+name(A[0])+"  ×  "+name(B[0]));}}
- return res.map(function(x){return label+" | "+x});
-}
-
-(async function(){await wait(1200);var win=window,doc=document,out=[],w=innerWidth;
- var box=doc.createElement("pre");box.id="qaOut";box.className="hidden-skip";box.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;background:#fff;border-top:3px solid red;z-index:99999;font-size:11px;margin:0;padding:8px;white-space:pre-wrap";
- out.push(...check(doc,win,w+"px page"));
- var steps=[...doc.querySelectorAll(".step")];
- for(var k=0;k<steps.length;k++){steps[k].click();await wait(250);var pane=doc.querySelector('[data-p="'+k+'"]');out.push(...check(doc,win,w+"px step "+(k+1),pane).filter(function(x){return x.indexOf("PAGE")<0}));}
- var sel=doc.getElementById("tplSelect");
- for(var o of [...sel.options]){sel.value=o.value;sel.dispatchEvent(new Event("change",{bubbles:true}));await wait(300);out.push(...check(doc,win,w+"px tpl "+o.textContent,doc.getElementById("sheet")).filter(function(x){return x.indexOf("PAGE")<0}));}
- var ns=doc.getElementById("nicheSel");
- for(var n of [...ns.options]){ns.value=n.value;ns.dispatchEvent(new Event("change",{bubbles:true}));await wait(450);out.push(...check(doc,win,w+"px niche "+n.textContent,doc.querySelector(".steps")).filter(function(x){return x.indexOf("PAGE")<0&&x.indexOf("OFF SCREEN")<0}));}
- var u=[...new Set(out)];box.textContent="QA DONE "+u.length+" issues\n"+u.join("\n");doc.body.appendChild(box);})();
-})();
-</script>
 </body>
 </html>
