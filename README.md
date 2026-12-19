@@ -8,9 +8,14 @@ Free CV builder for physiotherapists: 15 templates, a scope-of-practice skills p
 - `api/index.js` + `vercel.json` – runs the API as a Vercel function; the page is served from `public/`.
 - `server.js` – runs the same app as a normal Node server (local or any host).
 
-## Deploy on Vercel (free)
-1. Import this GitHub repo in Vercel (framework preset: Other). No build command needed.
-2. In the project's Storage tab, add a Neon Postgres database (free plan). It sets `DATABASE_URL` for you.
+## First launch: no accounts
+Accounts are switched off (`var ACCOUNTS=false;` in `public/index.html`). Anyone can build and download their CV; it is saved only in their own browser. No database is needed.
+
+Deploy: import this GitHub repo in Vercel (framework preset: Other, no build command) and press Deploy.
+
+## Later: turn accounts on
+1. Set `var ACCOUNTS=true;` in `public/index.html`.
+2. In the Vercel project's Storage tab, add a Neon Postgres database (free plan). It sets `DATABASE_URL` for you.
 3. Redeploy. Tables are created on the first request.
 
 ## Run locally

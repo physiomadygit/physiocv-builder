@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhysioCV Builder</title>
-<style>
+<style>[hidden]{display:none!important}
 :root{--bg:#f6f8f8;--surface:#ffffff;--surface2:#eef3f2;--ink:#0d1b1e;--ink2:#4a5b5e;--muted:#7a8a8c;--line:#dde5e4;--brand:#0f766e;--brand2:#14b8a6;--brandInk:#ffffff;--warn:#b45309;--ok:#15803d;--shadow:0 10px 30px rgba(13,27,30,.08);--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0b1214;--surface:#121c1f;--surface2:#182528;--ink:#e8f0ef;--ink2:#b3c3c2;--muted:#86999a;--line:#25363a;--brand:#2dd4bf;--brand2:#5eead4;--brandInk:#04201d;--warn:#f59e0b;--ok:#4ade80;--shadow:0 10px 30px rgba(0,0,0,.35)}}
 :root[data-theme="dark"]{--bg:#0b1214;--surface:#121c1f;--surface2:#182528;--ink:#e8f0ef;--ink2:#b3c3c2;--muted:#86999a;--line:#25363a;--brand:#2dd4bf;--brand2:#5eead4;--brandInk:#04201d;--warn:#f59e0b;--ok:#4ade80;--shadow:0 10px 30px rgba(0,0,0,.35)}
@@ -22,8 +22,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1
 <a class="nl" href="#builder" style="color:var(--ink2);text-decoration:none;padding:8px 10px;font-size:14px">Builder</a>
 <a class="nl" href="#scope" style="color:var(--ink2);text-decoration:none;padding:8px 10px;font-size:14px">Scope guide</a>
 <button id="themeBtn" type="button" aria-label="Switch light or dark mode" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-size:14px">◐</button>
-<button data-auth="login" type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px">Log in</button>
-<button data-auth="signup" type="button" style="border:0;background:var(--brand);color:var(--brandInk);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:600">Sign up free</button>
+<button data-auth="login" data-acct hidden type="button" style="border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:14px">Log in</button>
+<button data-auth="signup" data-acct hidden type="button" style="border:0;background:var(--brand);color:var(--brandInk);border-radius:10px;padding:9px 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:600">Sign up free</button>
 </div>
 </nav>
 <div id="top" style="max-width:1240px;margin:0 auto;padding:48px 16px 40px;display:grid;gap:28px">
@@ -189,13 +189,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1
 <footer class="foot"><div class="wrap">
 <details id="privacy"><summary>Privacy policy (draft)</summary>
 <p><b>Draft, for review before launch.</b> PhysioCV is a free tool for physiotherapists.</p>
-<p><b>Without an account.</b> Your CV is saved only in your own browser. Nothing is sent to us.</p>
-<p><b>With an account.</b> We store your name, email, a one-way scrambled (hashed) form of your password, the date you gave consent, and the CV you save. It's kept on servers run by our hosting providers, Vercel (the website) and Neon (the database).</p>
-<p><b>Why.</b> Only to run your account and keep your CV so you can edit it on any device. We don't sell your data or show your CV to anyone. You share it yourself.</p>
-<p><b>Your choices.</b> In "My account" you can download everything we hold about you or delete your account, which removes your saved CV too. Under India's Digital Personal Data Protection Act, 2023, you can also ask us what we hold and withdraw consent at any time.</p>
+<p data-noacct><b>Your data.</b> There are no accounts. Your CV is saved only in your own browser, on your device, and nothing you type is sent to us. Clearing your browser data removes it, so keep a downloaded copy.</p>
+<p data-acct hidden><b>Without an account.</b> Your CV is saved only in your own browser. Nothing is sent to us.</p>
+<p data-acct hidden><b>With an account.</b> We store your name, email, a one-way scrambled (hashed) form of your password, the date you gave consent, and the CV you save. It's kept on servers run by our hosting providers, Vercel (the website) and Neon (the database).</p>
+<p data-acct hidden><b>Why.</b> Only to run your account and keep your CV so you can edit it on any device. We don't sell your data or show your CV to anyone. You share it yourself.</p>
+<p data-acct hidden><b>Your choices.</b> In "My account" you can download everything we hold about you or delete your account, which removes your saved CV too. Under India's Digital Personal Data Protection Act, 2023, you can also ask us what we hold and withdraw consent at any time.</p>
 <p><b>Contact.</b> [Add the site's contact email before launch.]</p>
 </details>
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>PhysioCV · Free CV builder for physiotherapists</span><span>Your CV stays on your device until you choose to save it to an account.</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>PhysioCV · Free CV builder for physiotherapists</span><span>Your CV stays on your device. Nothing is sent to us.</span></div>
 </div></footer>
 
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -452,7 +453,9 @@ window.addEventListener("beforeprint",function(){printRoot.innerHTML=renderCV(S)
 document.getElementById("pdfBtn").onclick=doPrint;
 document.getElementById("docBtn").onclick=function(){var css=document.getElementById("cvcss").textContent;var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(fullName(S))+" CV</title><style>body{margin:0}"+css+"</style></head><body>"+renderCV(S)+"</body></html>";var fname=((S.profile.name||"physio").trim().replace(/[^a-z0-9]+/gi,"-")||"physio")+"-cv.doc";if(dl){dl.save({filename:fname,data:"\ufeff"+html}).then(function(){statusEl.textContent="Word file saved. For the neatest layout, use Download PDF.";}).catch(function(){statusEl.textContent="The download didn't go through. Try again, or use Download PDF.";});return;}try{var blob=new Blob(["\ufeff",html],{type:"application/msword"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=((S.profile.name||"physio").trim().replace(/[^a-z0-9]+/gi,"-")||"physio")+"-cv.doc";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);statusEl.textContent="Word file downloaded. For the neatest layout, use Download PDF.";}catch(e){statusEl.textContent="Downloads are blocked here. Open this page in its own tab to download.";}};
 
-/* ---------- Accounts ---------- */
+/* ---------- Accounts (off for the first launch; set ACCOUNTS=true and connect a database to turn on) ---------- */
+var ACCOUNTS=false;
+if(ACCOUNTS){document.querySelectorAll("[data-acct]").forEach(function(el){el.hidden=false;});document.querySelectorAll("[data-noacct]").forEach(function(el){el.hidden=true;});}
 var modal=document.getElementById("authModal"),mode="signup",backend=false,me=null,cloudTimer=null;
 var authForm=document.getElementById("authForm"),acctView=document.getElementById("acctView"),authMsg=document.getElementById("authMsg");
 function showMsg(t){authMsg.textContent=t;authMsg.style.display=t?"block":"none";}
@@ -482,7 +485,7 @@ authForm.onsubmit=function(e){e.preventDefault();
 document.getElementById("acctLogout").onclick=function(){apiCall("POST","/api/logout",{}).catch(function(){}).then(function(){me=null;setNav();modal.classList.remove("on");statusEl.textContent="Logged out. Your CV is still on this device.";});};
 document.getElementById("acctExport").onclick=function(){apiCall("GET","/api/account").then(function(j){var txt=JSON.stringify(j,null,2);if(dl){return dl.save({filename:"physiocv-my-data.json",data:txt});}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="physiocv-my-data.json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}).then(function(){showMsg("Your data file is downloading.");}).catch(function(e){showMsg(e.message);});};
 document.getElementById("acctDelete").onclick=function(){if(!confirmSafe("Delete your account and saved CV for good? This can't be undone."))return;apiCall("DELETE","/api/account",{}).then(function(){me=null;setNav();modal.classList.remove("on");statusEl.textContent="Your account and saved CV were deleted. The copy on this device stays until you clear it.";}).catch(function(e){showMsg(e.message);});};
-if(location.protocol==="http:"||location.protocol==="https:"){fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&"user" in j){backend=true;if(j.user)afterLogin(j.user);}}).catch(function(){});}
+if(ACCOUNTS&&(location.protocol==="http:"||location.protocol==="https:")){fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&"user" in j){backend=true;if(j.user)afterLogin(j.user);}}).catch(function(){});}
 
 /* theme */
 var themeBtn=document.getElementById("themeBtn");
