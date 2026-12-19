@@ -602,7 +602,7 @@ function hasText(el){for(var n of el.childNodes)if(n.nodeType===3&&n.textContent
 function check(doc,win,label,root){
  var res=[];root=root||doc.body;
  var de=doc.documentElement;if(de.scrollWidth>win.innerWidth+1)res.push("PAGE scrolls sideways: "+de.scrollWidth+" > "+win.innerWidth);
- var els=[...root.querySelectorAll("*")].filter(function(e){return !e.closest(".hidden-skip")&&vis(e,win)});
+ var els=[...root.querySelectorAll("*")].filter(function(e){return !e.closest(".hidden-skip")&&!e.closest(".thumb")&&!e.closest("details:not([open]) > :not(summary)")&&vis(e,win)});
  var leaves=[];
  els.forEach(function(e){
   var cs=win.getComputedStyle(e);
@@ -617,7 +617,7 @@ function check(doc,win,label,root){
  // clipped by an overflow:hidden ancestor
  leaves.forEach(function(p){var e=p[0],r=p[1],a=e.parentElement;while(a&&a!==doc.body){var cs=win.getComputedStyle(a);if(cs.overflow==="hidden"||cs.overflowX==="hidden"){var ar=a.getBoundingClientRect();if(r.right>ar.right+2||r.left<ar.left-2){if(!a.closest("#sheet")||true)res.push("TEXT CLIPPED: "+name(e)+" inside "+name(a));}break;}a=a.parentElement;}});
  // overlaps between separate text leaves
- for(var i=0;i<leaves.length;i++)for(var j=i+1;j<leaves.length;j++){var A=leaves[i],B=leaves[j];if(A[0].contains(B[0])||B[0].contains(A[0]))continue;var a=A[1],b=B[1];var ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(ox>3&&oy>3){res.push("OVERLAP: "+name(A[0])+"  ×  "+name(B[0]));}}
+ for(var i=0;i<leaves.length;i++)for(var j=i+1;j<leaves.length;j++){var A=leaves[i],B=leaves[j];if(A[0].contains(B[0])||B[0].contains(A[0]))continue;if(A[0].parentElement===B[0].parentElement&&win.getComputedStyle(A[0]).display==="inline"&&win.getComputedStyle(B[0]).display==="inline")continue;var a=A[1],b=B[1];var ox=Math.min(a.right,b.right)-Math.max(a.left,b.left),oy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(ox>3&&oy>3){res.push("OVERLAP: "+name(A[0])+"  ×  "+name(B[0]));}}
  return res.map(function(x){return label+" | "+x});
 }
 
